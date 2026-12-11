@@ -6,7 +6,7 @@ import { getSupabase, isSupabaseConfigured, listPackages, type Ad, type SalesPac
 import { EXTRA_AREA_FEE, TERM_OPTIONS, VILLAGE_MEDIA, formatRand } from './lib/site'
 import { dismissSplashWhen, splashLifting } from './lib/splash'
 import { ProjectionSection } from './components/pitch/ProjectionSection'
-import { Spotlight } from './components/pitch/Spotlight'
+import { CustomerMarquee } from './components/pitch/CustomerMarquee'
 import { SignUpButton, SignUpDialog } from './components/SignUp'
 
 // three.js is most of the bundle, so it is its own chunk. Start fetching it straight away;
@@ -462,6 +462,7 @@ export function Pitch() {
           data-hero="content"
           className="mx-auto flex w-full max-w-[96rem] flex-1 items-center px-5 pb-14 pt-12 sm:px-8 sm:pb-20 sm:pt-20 lg:px-12 lg:py-16 lg:[@media(max-height:820px)]:py-8 short:py-5!"
         >
+          <div className="grid w-full items-center gap-10 lg:grid-cols-[minmax(0,1fr)_19rem] xl:grid-cols-[minmax(0,1fr)_23rem] xl:gap-16">
           <div className="max-w-5xl">
             <div className="mb-4 flex flex-wrap items-center gap-5 sm:mb-6 sm:gap-7 short:mb-2!">
               <img
@@ -499,6 +500,10 @@ export function Pitch() {
                 ✎ Sign up now
               </SignUpButton>
             </div>
+          </div>
+
+          {/* Businesses live on the tablets right now (hidden until there are some). */}
+          <CustomerMarquee ads={ads} className="min-w-0" />
           </div>
         </div>
 
@@ -566,22 +571,6 @@ export function Pitch() {
           </span>
         </p>
       </Band>
-
-      {/* ───────── Customer spotlight (live ads; hidden until there are some) ───────── */}
-      {ads.length > 0 && (
-        <Band glow={['bg-logo-gold', 'bg-logo-red']} className="bg-zinc-900/30">
-          <Spotlight
-            ads={ads}
-            heading={
-              <SectionHeading
-                eyebrow="Spotlight"
-                title="On screen right now."
-                intro="Local businesses already riding with us. Real ads, live on the tuk-tuk screens today."
-              />
-            }
-          />
-        </Band>
-      )}
 
       {/* ───────── Packages ───────── */}
       <Band glow={['bg-logo-red', 'bg-logo-blue']} className="bg-zinc-900/30">

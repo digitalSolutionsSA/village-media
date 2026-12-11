@@ -57,12 +57,23 @@ body {
   );
 }
 
-/* Customer spotlight (components/pitch/Spotlight.tsx). */
-@keyframes spotlight-progress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+/* Customer marquee beside the hero (components/pitch/CustomerMarquee.tsx). The track holds two
+   copies of the loop, so sliding by one copy (half the track, plus half the gap between copies) loops seamlessly. */
+@keyframes marquee-x {
+  to { transform: translateX(calc(-50% - var(--marquee-gap) / 2)); }
 }
-@keyframes spotlight-zoom {
-  from { transform: scale(1.08); }
-  to { transform: scale(1); }
+@keyframes marquee-y {
+  to { transform: translateY(calc(-50% - var(--marquee-gap) / 2)); }
+}
+@keyframes marquee-in {
+  from { opacity: 0; transform: translateX(3rem); filter: blur(10px); }
+}
+/* Fade the cards in and out at the ends of the track. */
+.marquee {
+  mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+}
+@media (min-width: 64rem) {
+  .marquee {
+    mask-image: linear-gradient(to bottom, transparent, #000 4rem, #000 calc(100% - 4rem), transparent);
+  }
 }
